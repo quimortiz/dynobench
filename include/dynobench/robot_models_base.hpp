@@ -569,6 +569,9 @@ namespace dynobench
     virtual double distance(const Eigen::Ref<const Eigen::VectorXd> &x,
                             const Eigen::Ref<const Eigen::VectorXd> &y);
 
+    virtual double goal_distance(const Eigen::Ref<const Eigen::VectorXd> &x,
+                            const Eigen::Ref<const Eigen::VectorXd> &y);
+
     virtual void rollout(
         const Eigen::Ref<const Eigen::VectorXd> &x0,
         const std::vector<Eigen::VectorXd> &us, std::vector<Eigen::VectorXd> &xs,

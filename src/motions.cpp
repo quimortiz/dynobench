@@ -211,7 +211,7 @@ void Trajectory::check(std::shared_ptr<Model_robot> robot, bool verbose) {
       CSTR_V(states.back());
       CSTR_V(goal);
     }
-    goal_distance = robot->distance(states.back(), goal);
+    goal_distance = robot->goal_distance(states.back(), goal);
   }
   if (start.size())
     start_distance = robot->distance(states.front(), start);

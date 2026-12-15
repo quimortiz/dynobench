@@ -167,6 +167,22 @@ double Model_unicycle1::distance(const Eigen::Ref<const Eigen::VectorXd> &x,
          params.distance_weights(1) * so2_distance(x(2), y(2));
 }
 
+double Model_unicycle1::goal_distance(
+    const Eigen::Ref<const Eigen::VectorXd> &x,
+    const Eigen::Ref<const Eigen::VectorXd> &g) {
+
+  assert(x.size() == 3);
+  assert(g.size() == 3);
+
+  const double dtheta = so2_distance(x(2), g(2));
+
+  return std::sqrt(
+      params.distance_weights(0) *
+          (x.head<2>() - g.head<2>()).squaredNorm() +
+      params.distance_weights(1) * dtheta * dtheta
+  );
+}
+
 void Model_unicycle1::interpolate(Eigen::Ref<Eigen::VectorXd> xt,
                                   const Eigen::Ref<const Eigen::VectorXd> &from,
                                   const Eigen::Ref<const Eigen::VectorXd> &to,

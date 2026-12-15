@@ -140,6 +140,21 @@ double Integrator2_3d::distance(const Eigen::Ref<const Eigen::VectorXd> &x,
          params.distance_weights(3) * (x.tail<3>() - y.tail<3>()).norm();
 };
 
+double Integrator2_3d::goal_distance(
+    const Eigen::Ref<const Eigen::VectorXd> &x,
+    const Eigen::Ref<const Eigen::VectorXd> &g) {
+
+  assert(x.size() == 6);
+  assert(g.size() == 6);
+
+  return std::sqrt(
+      params.distance_weights(0) *
+          (x.head<3>() - g.head<3>()).squaredNorm() +
+      params.distance_weights(3) *
+          (x.tail<3>() - g.tail<3>()).squaredNorm()
+  );
+}
+
 void Integrator2_3d::calcV(Eigen::Ref<Eigen::VectorXd> v,
                            const Eigen::Ref<const Eigen::VectorXd> &x,
                            const Eigen::Ref<const Eigen::VectorXd> &u) {

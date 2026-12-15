@@ -590,6 +590,13 @@ double Model_robot::distance(const Eigen::Ref<const Eigen::VectorXd> &x,
   return (x - y).norm(); // default distance
 }
 
+double Model_robot::goal_distance(
+    const Eigen::Ref<const Eigen::VectorXd> &x,
+    const Eigen::Ref<const Eigen::VectorXd> &g) {
+
+  return (x - g).norm(); // default Euclidean distance
+}
+
 void Model_robot::interpolate(Eigen::Ref<Eigen::VectorXd> xt,
                               const Eigen::Ref<const Eigen::VectorXd> &from,
                               const Eigen::Ref<const Eigen::VectorXd> &to,

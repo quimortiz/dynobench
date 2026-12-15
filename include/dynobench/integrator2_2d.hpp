@@ -82,6 +82,9 @@ struct Integrator2_2d : public Model_robot {
   virtual double distance(const Eigen::Ref<const Eigen::VectorXd> &x,
                           const Eigen::Ref<const Eigen::VectorXd> &y) override;
 
+  virtual double goal_distance(const Eigen::Ref<const Eigen::VectorXd> &x,
+                               const Eigen::Ref<const Eigen::VectorXd> &y) override;
+
   // lower bound on time to reach y from x, using state/control bounds
   // provided in params.
   virtual double
